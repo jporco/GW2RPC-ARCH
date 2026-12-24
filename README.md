@@ -1,60 +1,57 @@
-# 🐉 Guild Wars 2 Discord Rich Presence (Arch Linux / CachyOS)
+![GW2RPC · ARCH — Sua jornada em Tyria, visível no Discord.](docs/portfolio/banner.svg)
 
-Welcome to the ultimate **Linux/Proton optimized** fork of GW2RPC. Show off your Tyrian adventures on Discord while playing flawlessly on Arch-based distributions!
+# GW2RPC · ARCH
 
-Unlike the original Windows version, this fork is completely rewritten to understand how Proton/Wine handles memory, ensuring your Discord status never drops when you alt-tab, change maps, or enter loading screens.
+Fork voltado ao Linux/Proton do GW2RPC para manter a atividade de Guild Wars 2 no Discord. O projeto lê o MumbleLink do jogo e usa IPC para comunicar a presença ao cliente do Discord.
 
-## ✨ Why this fork? (Linux Features)
-* **Proton MumbleLink Native Support:** Bypasses Windows memory mapping issues. It uses deep file descriptor scanning to read your live coordinates and status directly from `/dev/shm/MumbleLink`.
-* **X11 Native Tray Icon:** No more invisible icons. Uses `pystray` and `appindicator` to render a perfect, transparent UI tray icon in desktop environments like KDE Plasma.
-* **Continuous Background Session:** The original app relied on active-window network sockets. This fork relies purely on game data, meaning your session timer and status stay active even if the game is minimized.
-* **Immersive & Clean:** Removed external website links and redundant buttons from the Discord status for a cleaner, lore-friendly look.
+**MumbleLink · integração Proton/Wine · ícone na bandeja X11 · sessão em segundo plano**
 
----
+## Demonstração
 
-## 📋 Requirements
-* An Arch-based Linux distribution (Arch Linux, CachyOS, EndeavourOS, etc.)
-* Guild Wars 2 running via **Steam** (Proton) or **Wine/Lutris**.
-* Python 3 installed on your system.
+<p align="center"><img src="docs/portfolio/presenca-demo.svg" alt="Demonstração de GW2RPC · ARCH, sem dados reais" width="1000"></p>
 
----
+Ilustração demonstrativa do estado de presença, com personagem inventado. Não é print do Discord nem de uma conta real.
 
-## 📥 How to Install
+## Requisitos e uso
 
-Open your terminal and follow these steps:
+- Distribuição baseada em Arch Linux (Arch, CachyOS, EndeavourOS etc.)
+- Guild Wars 2 via Steam/Proton ou Wine/Lutris
+- Python 3; o instalador configura o ambiente virtual e dependências da bandeja
+- Cliente Discord disponível na sessão; suporte à bandeja voltado a X11
 
-**1. Clone this repository to your Home folder:**
+### Instalação
+
 ```bash
-cd ~
 git clone https://github.com/jporco/GW2RPC-ARCH.git
 cd GW2RPC-ARCH
-```
-
-**2. Run the automated installer:**
-```bash
 chmod +x install.sh
 ./install.sh
 ```
-*The installer will automatically download the necessary Arch native packages, create an isolated virtual environment, and add a "GW2 RPC" shortcut to your desktop application menu!*
 
----
+O instalador utiliza o `pacman` para instalar as dependências nativas. Abra **GW2 RPC** no menu de aplicativos após iniciar o jogo. Também é possível iniciar no terminal, na pasta clonada:
 
-## 🚀 Usage & Steam Configuration
-
-You can launch the program manually from your application menu by clicking on **GW2 RPC**. 
-
-However, the best way to use it is to make it launch automatically whenever you hit "Play" on Steam.
-
-### ⚙️ Auto-Start with Steam ( do it )
-Right-click Guild Wars 2 in your Steam Library -> **Properties** -> **General** -> **Launch Options**.
-
-Copy and paste the exact line below:
-
-```text
-/home/user/GW2RPC_fork/run_rpc.sh & MUMBLE_LINK_FILE=/dev/shm/MumbleLink 
+```bash
+./venv/bin/python run.py
 ```
 
-**What does this do?**
-* `sleep 15`: Waits for Proton to fully boot and allocate the game memory before the RPC tries to read it.
-* `MUMBLE_LINK_FILE=/dev/shm/MumbleLink`: Forces Proton to share the game's positional memory with your Linux system.
-* *(Note: If you use other parameters like DXVK or FSR, simply add them right before `%command%`)*.
+### Recursos
+- Leitura das informações do jogo via `/dev/shm/MumbleLink`.
+- Atualização de Rich Presence por IPC local com o Discord.
+- Presença em segundo plano mesmo quando o jogo está minimizado.
+- Ícone de bandeja no Linux/X11 e apresentação sem botões redundantes.
+
+Na Steam, quando necessário, configure as opções de inicialização para compartilhar o arquivo MumbleLink com o Linux:
+
+```text
+MUMBLE_LINK_FILE=/dev/shm/MumbleLink %command%
+```
+
+Use o atalho do menu para o RPC. Os scripts legados `run_rpc.sh` e `start_gw2rpc.sh` contêm um diretório fixo e exigem adaptação manual ao local da instalação caso sejam usados diretamente.
+
+## English
+
+GW2RPC for Arch Linux/CachyOS is a Linux/Proton-focused fork of the Guild Wars 2 Discord Rich Presence client. It reads MumbleLink game data, communicates via Discord IPC and supports X11 tray integration.
+
+Clone the repository on an Arch-based distribution, run `./install.sh` and launch **GW2 RPC** from the application menu, or execute `./venv/bin/python run.py` from the cloned directory. If needed, pass `MUMBLE_LINK_FILE=/dev/shm/MumbleLink %command%` in Steam's launch options. Legacy launcher scripts contain a fixed directory and need manual adaptation.
+
+See [LICENSE](LICENSE) for the original license terms and credits.
